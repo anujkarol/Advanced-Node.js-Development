@@ -1,0 +1,3 @@
+## 2024-05-24 - Map vs Array for backward-compatible O(1) lookups
+**Learning:** Replaced O(N) Array-based operations (using `.filter()`) with O(1) Map-based lookups (`.get()`, `.delete()`), but preserved the `.users` array API property by implementing a getter and setter that converts to/from `this._usersMap`. This prevents breaking existing array-based usages or tests while improving lookup/delete performance significantly.
+**Action:** Next time I optimize an array-based data structure used as a store, I can back it with a Map for O(1) operations while using getters/setters to ensure perfect backward compatibility for any code directly accessing the array property.

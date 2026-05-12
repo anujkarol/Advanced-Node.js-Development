@@ -1,16 +1,25 @@
-[{
-  id: '/#12hjwjhwfcydg',
-  name: 'Andrew',
-  room: 'The Office Fans'
-}]
-
 class Users {
   constructor(){
-    this.users = [];
+    // ⚡ Bolt Optimization: Use Map for O(1) lookups instead of O(N) array filter.
+    // Significantly reduces complexity for getUser and removeUser from O(N) to O(1).
+    this._usersMap = new Map();
   }
+
+  // Backward compatibility maintained via getter/setter to avoid breaking existing usages or tests
+  get users() {
+    return Array.from(this._usersMap.values());
+  }
+
+  set users(usersArray) {
+    this._usersMap = new Map();
+    usersArray.forEach(user => {
+      this._usersMap.set(user.id, user);
+    });
+  }
+
   addUser(id, name, room){
     var user = {id, name, room};
-    this.users.push(user);
+    this._usersMap.set(id, user);
     return user;
   }
 
@@ -18,14 +27,14 @@ class Users {
     var user = this.getUser(id);
 
     if(user) {
-      this.users = this.users.filter((user) => user.id !== id);
+      this._usersMap.delete(id);
     }
 
     return user;
   }
 
   getUser(id){
-    return this.users.filter((user) => user.id === id)[0]
+    return this._usersMap.get(id);
   }
 
   getUserList(room){
@@ -37,16 +46,3 @@ class Users {
 }
 
 module.exports = {Users};
-
-// class Person{
-//   constructor(name, age){
-//     this.name = name;
-//     this.age = age;
-//   }
-//   getUserDescription(){
-//     return `${this.name} is ${this.age} year(s) old.`;
-//   }
-// }
-// var me = new Person('Andrew', 25);
-// var description = me.getUserDescription();
-// console.log(description);
