@@ -6,11 +6,28 @@
 
 class Users {
   constructor(){
-    this.users = [];
+    // ⚡ Bolt: Use Map for O(1) lookups and deletions
+    this._usersMap = new Map();
   }
+
+  // ⚡ Bolt: Maintain backward compatibility for tests that manipulate users array directly
+  get users() {
+    return Array.from(this._usersMap.values());
+  }
+
+  set users(usersArray) {
+    this._usersMap.clear();
+    if (usersArray) {
+      usersArray.forEach(user => {
+        this._usersMap.set(user.id, user);
+      });
+    }
+  }
+
   addUser(id, name, room){
     var user = {id, name, room};
-    this.users.push(user);
+    // ⚡ Bolt: O(1) insertion
+    this._usersMap.set(id, user);
     return user;
   }
 
@@ -18,18 +35,20 @@ class Users {
     var user = this.getUser(id);
 
     if(user) {
-      this.users = this.users.filter((user) => user.id !== id);
+      // ⚡ Bolt: O(1) deletion (previously O(n) array filter)
+      this._usersMap.delete(id);
     }
 
     return user;
   }
 
   getUser(id){
-    return this.users.filter((user) => user.id === id)[0]
+    // ⚡ Bolt: O(1) lookup (previously O(n) array filter)
+    return this._usersMap.get(id);
   }
 
   getUserList(room){
-      var users = this.users.filter((user) => user.room === room);
+      var users = Array.from(this._usersMap.values()).filter((user) => user.room === room);
       var namesArray = users.map((user) => user.name);
 
       return namesArray;
