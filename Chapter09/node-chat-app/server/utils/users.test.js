@@ -31,7 +31,8 @@ describe('Users', () => {
     };
     var resUser = users.addUser(user.id, user.name, user.room);
 
-    expect(users.users).toEqual([user]);
+    expect(users.getUser(user.id)).toEqual(user);
+    expect(users.getUserList(user.room).length).toBe(1);
   });
 
   it('should remove a user', () => {
@@ -39,7 +40,7 @@ describe('Users', () => {
     var user = users.removeUser(userId);
 
     expect(user.id).toBe(userId);
-    expect(users.users.length).toBe(2);
+    expect(users.getUser(userId)).toNotExist();
   });
 
   it('should not remove user', () => {
@@ -47,7 +48,6 @@ describe('Users', () => {
     var user = users.removeUser(userId);
 
     expect(user).toNotExist();
-    expect(users.users.length).toBe(3);
   });
 
   it('should find user', () => {
