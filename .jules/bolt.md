@@ -1,0 +1,3 @@
+## 2024-05-18 - [Optimize User Lookup by ID in Users Utility]
+**Learning:** O(n) array lookups/filters for individual IDs (`getUser`, `removeUser`) create an unnecessary performance bottleneck in chat applications with frequent connections/disconnections. An internal Map `_usersMap` improves this to O(1). Modifying array contents directly in tests bypassed internal class state updates (like populating the Map), making tests fail.
+**Action:** When updating a class to maintain an internal O(1) map alongside an existing O(n) array (for backward compatibility), ensure that tests instantiate/seed data using the class's API methods (e.g., `addUser`) rather than mutating internal properties directly.
