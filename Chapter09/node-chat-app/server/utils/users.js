@@ -6,11 +6,14 @@
 
 class Users {
   constructor(){
-    this.users = [];
+    this.users = []; // Array kept for backward compatibility (e.g. testing `.users.length`)
+    this._usersMap = new Map(); // O(1) lookup for getUser and fast removal
   }
+
   addUser(id, name, room){
     var user = {id, name, room};
     this.users.push(user);
+    this._usersMap.set(id, user);
     return user;
   }
 
@@ -18,14 +21,17 @@ class Users {
     var user = this.getUser(id);
 
     if(user) {
+      // Still O(n) due to backward compatibility requirement of modifying the array
       this.users = this.users.filter((user) => user.id !== id);
+      this._usersMap.delete(id);
     }
 
     return user;
   }
 
   getUser(id){
-    return this.users.filter((user) => user.id === id)[0]
+    // O(1) lookup instead of O(N) array filtering
+    return this._usersMap.get(id);
   }
 
   getUserList(room){
