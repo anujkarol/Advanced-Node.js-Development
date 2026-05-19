@@ -7,19 +7,9 @@ describe('Users', () => {
 
   beforeEach(() => {
     users = new Users();
-    users.users = [{
-      id: '1',
-      name: 'Mike',
-      room: 'Node Course'
-    },{
-      id: '2',
-      name: 'Jen',
-      room: 'React Course'
-    },{
-      id: '3',
-      name: 'Julie',
-      room: 'Node Course'
-    }];
+    users.addUser('1', 'Mike', 'Node Course');
+    users.addUser('2', 'Jen', 'React Course');
+    users.addUser('3', 'Julie', 'Node Course');
   });
 
   it('should add new user', () => {
