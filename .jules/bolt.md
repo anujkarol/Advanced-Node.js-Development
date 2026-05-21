@@ -1,0 +1,3 @@
+## 2024-05-21 - [O(n) lookups in Users class]
+**Learning:** The Users class in `Chapter09/node-chat-app/server/utils/users.js` stores users in an array, making lookups `O(n)`. We can improve this to `O(1)` using a Map, but we must maintain the array for backward compatibility. Tests were directly mutating the array, which required refactoring tests to use the `addUser` API so we can safely maintain the Map state.
+**Action:** Always check test files for direct state mutations before adding derived state (like an index or Map) to a class. Refactor tests to use public APIs when internal state structure needs to be augmented.
