@@ -1,23 +1,21 @@
-[{
-  id: '/#12hjwjhwfcydg',
-  name: 'Andrew',
-  room: 'The Office Fans'
-}]
-
 class Users {
   constructor(){
     this.users = [];
+    this._usersMap = new Map();
   }
   addUser(id, name, room){
     var user = {id, name, room};
     this.users.push(user);
+    this._usersMap.set(id, user);
     return user;
   }
 
   removeUser(id){
-    var user = this.getUser(id);
+    // Bolt: We use the O(1) map lookup, but still must maintain the array for backward compatibility.
+    var user = this._usersMap.get(id);
 
     if(user) {
+      this._usersMap.delete(id);
       this.users = this.users.filter((user) => user.id !== id);
     }
 
@@ -25,7 +23,8 @@ class Users {
   }
 
   getUser(id){
-    return this.users.filter((user) => user.id === id)[0]
+    // Bolt: Use O(1) Map lookup instead of O(n) array filter
+    return this._usersMap.get(id);
   }
 
   getUserList(room){
