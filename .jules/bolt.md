@@ -1,0 +1,3 @@
+## 2024-05-24 - Tests Interacting with Internal State
+**Learning:** When adding derived internal state structures (like adding a Map to maintain fast O(1) lookups for an entity alongside an existing array), existing unit tests that manually populate state by mutating internal variables directly (e.g., `users.users = [...]`) will break because the derived structure (the Map) won't be synchronized.
+**Action:** Always check existing unit tests for direct state mutation when adding or modifying internal state structures. Refactor tests to use public APIs (like `addUser`) to populate initial state so all internal structures remain synchronized.
