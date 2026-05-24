@@ -1,0 +1,3 @@
+## 2024-05-14 - Users utility optimization
+**Learning:** In Chapter09/node-chat-app, the `Users` class uses `this.users.filter` to search and remove users by ID. Since finding an ID and removing an ID happen on an O(N) array filter/scan, keeping an internal `Map` of users can reduce lookup time to O(1) for `removeUser` and `getUser`. However, modifying class internal state structures requires updating or adding backward compatibility for tests depending on `this.users` array.
+**Action:** Use an additional `Map` structure for user lookups by ID to achieve O(1) complexity in `getUser` and fast locating in `removeUser` while maintaining `this.users` array for compatibility and user listing.
