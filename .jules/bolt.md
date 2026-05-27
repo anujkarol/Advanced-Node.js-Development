@@ -1,0 +1,3 @@
+## 2024-05-18 - Replacing O(n) lookups with O(1) Maps requires test refactoring
+**Learning:** In `Chapter09/node-chat-app/server/utils/users.js`, there was an O(n) bottleneck in the `getUser` method caused by `.filter()`. We added a Map structure (`_usersMap`) in parallel to the main list for O(1) reads. However, we found that the existing tests instantiated users by mutating `this.users` directly, which bypassed our newly added internal Map synchronization logic in `addUser`.
+**Action:** When adding derived internal states (like lookup maps) to classes, always look for direct state mutations in existing test suites and refactor them to use public APIs (`addUser` vs mutating `this.users`).
