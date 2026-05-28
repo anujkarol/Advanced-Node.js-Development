@@ -1,0 +1,3 @@
+## 2024-05-18 - [Optimizing Users lookup and state sync]
+**Learning:** In projects where class state is tested through direct array manipulation rather than class methods (e.g. `users.users = [...]`), introducing internal optimization state like `_usersMap` causes test suites to fail because internal tracking becomes desynced with the explicitly set array.
+**Action:** When adding secondary structures (like a Map for O(1) lookups) that run parallel to existing primary structures (like arrays) for performance reasons, always examine unit test `beforeEach` setups and convert direct state assignments into API method calls (e.g. using `addUser`) so all states correctly synchronize during tests.
