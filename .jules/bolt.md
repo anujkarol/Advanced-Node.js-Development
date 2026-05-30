@@ -1,0 +1,3 @@
+## 2024-05-18 - Class Internal State and Test Synchronization
+**Learning:** When modifying class internal state structures (like adding derived state such as a Map for fast lookups), tests that directly mutate internal arrays can silently fail or hide bugs if the new state isn't synchronized. The users array was being mutated directly in the `beforeEach` hook of `users.test.js`, preventing the new `_usersMap` from being populated correctly for test cases.
+**Action:** Always check existing tests for direct state mutations and refactor them to use public APIs (like `addUser`) to maintain state synchronization and prevent test failures when optimizing data structures.
