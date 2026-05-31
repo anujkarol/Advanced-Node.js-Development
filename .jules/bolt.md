@@ -1,0 +1,3 @@
+## 2024-05-18 - Refactoring Tests for Derived State
+**Learning:** When modifying class internal state structures (like adding a Map alongside an array for fast lookups), tests that directly mutate the legacy state (e.g., `users.users = [...]`) will break because the derived state (the Map) won't be populated.
+**Action:** Always verify if existing tests manipulate internal state directly. Refactor them to use public APIs (e.g., `addUser`) so all internal representations remain synchronized during testing.
