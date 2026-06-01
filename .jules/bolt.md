@@ -1,0 +1,3 @@
+## 2024-05-24 - Test Suites Mutating Internal State Prevent Derived State Optimizations
+**Learning:** In the `node-chat-app` project, tests directly mutated the `this.users` array to set up state instead of using public APIs like `addUser`. When optimizing with derived state (like an O(1) Map for lookups), these tests bypassed the synchronization logic (e.g., `_usersMap.set`), causing tests to fail even when the core logic was correct.
+**Action:** When adding derived state optimizations (like maps/caches) to classes, always check existing tests for direct internal state mutation and refactor them to use public APIs before implementing the optimization.
