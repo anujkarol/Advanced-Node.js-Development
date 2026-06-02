@@ -1,0 +1,3 @@
+## 2024-03-24 - [Test Internal State Mutation Pattern]
+**Learning:** In legacy projects like `node-chat-app`, tests often directly mutate internal state (e.g., overwriting `users.users` arrays) instead of using the public API. When introducing derived state for performance optimizations (like adding an O(1) Map alongside an O(n) array for lookups), these direct mutations bypass the new state initialization and lead to test failures.
+**Action:** When adding optimized data structures that duplicate state for performance (like Maps for fast lookup alongside arrays), always check the test files. Ensure tests use public API methods (`addUser()`) instead of manually mutating internal variables to keep all internal state structures correctly synchronized.
