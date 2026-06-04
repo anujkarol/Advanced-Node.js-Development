@@ -1,0 +1,3 @@
+## 2024-06-04 - [Optimize Users Lookup Performance]
+**Learning:** The `getUser` function in `Chapter09/node-chat-app/server/utils/users.js` was using an O(n) array filter to find a user by ID. As the number of connected users scales, this lookup becomes a bottleneck, especially since `getUser` is called frequently (e.g. within `removeUser` and during message broadcasting).
+**Action:** Always consider using a `Map` or an object for O(1) lookups when frequently accessing elements by a unique identifier. Added `_usersMap` to keep an O(1) lookup map in sync with the `users` array for backward compatibility.
