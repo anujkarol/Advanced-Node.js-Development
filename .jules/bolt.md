@@ -1,0 +1,3 @@
+## 2025-02-27 - [Testing patterns preventing state optimization]
+**Learning:** In `Chapter09/node-chat-app`, tests were mutating the `Users` internal state array (`this.users`) directly instead of using the `addUser` API method. This prevented adding a derived fast lookup Map `this._usersMap` because the direct array mutations bypassed the `set` logic required to keep the map in sync.
+**Action:** When adding derived internal state (like a fast-lookup map) to an existing class, always verify that tests only interact via public API methods and aren't directly mutating the internal state arrays/objects, or the tests will break due to state desynchronization.
