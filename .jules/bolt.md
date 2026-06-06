@@ -1,0 +1,3 @@
+## 2024-05-18 - [Direct Test State Mutations]
+**Learning:** Legacy Mocha tests in this codebase sometimes bypass public APIs and mutate internal array state directly (e.g., `users.users = [...]` in `users.test.js`). This causes state desynchronization when introducing derived state structures like a `Map` for O(1) lookups.
+**Action:** When optimizing internal data structures or adding caching mechanisms in classes, always grep test files to ensure tests use public methods (like `addUser`) for setup instead of directly modifying internal arrays. Refactor the `beforeEach` test blocks before applying the optimization.
