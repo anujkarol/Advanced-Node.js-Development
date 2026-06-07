@@ -7,10 +7,13 @@
 class Users {
   constructor(){
     this.users = [];
+    this._usersMap = new Map(); // O(1) lookup cache
   }
+
   addUser(id, name, room){
     var user = {id, name, room};
     this.users.push(user);
+    this._usersMap.set(id, user);
     return user;
   }
 
@@ -18,14 +21,16 @@ class Users {
     var user = this.getUser(id);
 
     if(user) {
-      this.users = this.users.filter((user) => user.id !== id);
+      this.users = this.users.filter((u) => u.id !== id);
+      this._usersMap.delete(id);
     }
 
     return user;
   }
 
   getUser(id){
-    return this.users.filter((user) => user.id === id)[0]
+    // O(1) lookup instead of O(n) array filter
+    return this._usersMap.get(id);
   }
 
   getUserList(room){
