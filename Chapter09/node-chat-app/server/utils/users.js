@@ -7,10 +7,16 @@
 class Users {
   constructor(){
     this.users = [];
+    // Bolt: Add a Map for O(1) user lookups based on id.
+    // This improves `getUser` performance from O(N) to O(1)
+    // and `removeUser` uses it for fast lookups.
+    // We keep `this.users` array to maintain backward compatibility.
+    this._usersMap = new Map();
   }
   addUser(id, name, room){
     var user = {id, name, room};
     this.users.push(user);
+    this._usersMap.set(id, user);
     return user;
   }
 
@@ -19,13 +25,15 @@ class Users {
 
     if(user) {
       this.users = this.users.filter((user) => user.id !== id);
+      this._usersMap.delete(id);
     }
 
     return user;
   }
 
   getUser(id){
-    return this.users.filter((user) => user.id === id)[0]
+    // Bolt: Use Map for O(1) lookup
+    return this._usersMap.get(id);
   }
 
   getUserList(room){
