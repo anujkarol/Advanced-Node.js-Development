@@ -1,0 +1,3 @@
+## 2024-03-20 - [Refactoring Tests when Modifying Internal Class State]
+**Learning:** When introducing derived internal state like a Map to a class that previously relied purely on an array (e.g., in `Users.js`), tests that directly mutate the original array (`users.users = [...]`) will fail because the derived state (`_usersMap`) won't be populated.
+**Action:** Always check the test suite for direct mutations of internal state. Refactor the tests to use the class's public API (e.g., `addUser`) instead of directly mutating internal fields before implementing the derived state optimization to ensure test stability and correct state synchronization.
