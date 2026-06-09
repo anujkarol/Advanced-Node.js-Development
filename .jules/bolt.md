@@ -1,0 +1,3 @@
+## 2024-11-20 - [Refactoring Tests When Optimizing Internal State]
+**Learning:** When modifying class internal state structures (like adding a Map for O(1) lookups), tests that directly mutate the original state (e.g., directly assigning `this.users = [...]` instead of using the API `addUser`) will cause the derived state structures to fall out of sync, leading to test failures.
+**Action:** Always verify tests before and after optimizing state structures. Ensure tests are refactored to use public APIs (like `addUser`) so that state modifications propagate properly to all derived tracking structures.
