@@ -1,0 +1,3 @@
+## 2025-01-01 - Test synchronization when modifying internal structures
+**Learning:** When modifying class internal state structures (like adding derived state such as a Map for fast lookups), tests that directly mutate internal state (e.g., `this.users.push(...)`) instead of using the public API (e.g., `this.addUser(...)`) will fail or behave unpredictably because the derived state (`this._usersMap`) is not updated.
+**Action:** Always check existing tests for direct state mutations and refactor them to use public APIs before or alongside internal state modifications to ensure tests properly synchronize all derived structures.
