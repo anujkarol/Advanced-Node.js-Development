@@ -1,0 +1,3 @@
+## 2024-05-18 - [Optimizing array lookup to Map O(1)]
+**Learning:** Transitioning array lookup to Map O(1) in the `Users` class required updating the associated test files since directly assigning internal `users` array in the `beforeEach` block was failing to populate the internal `_usersMap`. Tests interacting with internal state must be refactored to use public APIs (`addUser` vs `users.users = [...]`) to ensure internal data structures stay synchronized.
+**Action:** When modifying internal state logic to be optimized with a mapped data structure, refactor associated test cases to use the proper class API instead of direct mutation for setting up state, preventing tests from breaking.
