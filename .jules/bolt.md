@@ -1,0 +1,3 @@
+## 2024-03-24 - [State synchronization in tests]
+**Learning:** Tests interacting with class internals (like assigning `this.users = [...]`) instead of using public APIs (`addUser`) will break when internal optimizations (like adding a Map for O(1) lookups) are introduced, because the derived state gets out of sync.
+**Action:** When adding derived state (e.g. Map for quick lookups), always inspect tests first to refactor direct state mutations into proper API calls to ensure all internal state remains synchronized.
