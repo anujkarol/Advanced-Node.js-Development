@@ -1,0 +1,3 @@
+## 2024-05-24 - [Tests Directly Mutating Internal State Prevent Structural Optimizations]
+**Learning:** When tests bypass public APIs and directly mutate internal state arrays (like `this.users` in `users.test.js`), it creates a tight coupling that prevents introducing parallel data structures like Maps for optimization. The tests will fail because the new internal state isn't initialized.
+**Action:** When adding derived internal state structures (like adding a Map for O(1) lookups to a class that previously used only an array), first check the test suite for direct mutations of the old state. Refactor the tests to use public APIs (e.g., `addUser`) before implementing the optimization.
