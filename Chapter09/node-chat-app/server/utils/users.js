@@ -7,10 +7,12 @@
 class Users {
   constructor(){
     this.users = [];
+    this._usersMap = new Map(); // ⚡ Bolt Optimization: O(1) lookups
   }
   addUser(id, name, room){
     var user = {id, name, room};
     this.users.push(user);
+    this._usersMap.set(id, user);
     return user;
   }
 
@@ -19,13 +21,14 @@ class Users {
 
     if(user) {
       this.users = this.users.filter((user) => user.id !== id);
+      this._usersMap.delete(id);
     }
 
     return user;
   }
 
   getUser(id){
-    return this.users.filter((user) => user.id === id)[0]
+    return this._usersMap.get(id); // ⚡ Bolt Optimization: Replace O(n) array filter with O(1) map lookup
   }
 
   getUserList(room){
