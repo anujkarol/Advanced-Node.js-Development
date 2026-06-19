@@ -1,0 +1,3 @@
+## 2024-05-24 - Optimization Test Mutation Caveat
+**Learning:** When modifying class internal state structures (like adding derived state such as a Map for fast lookups), tests that directly mutate internal state (e.g., `this.users`) will break because the derived state won't be updated.
+**Action:** Always check existing tests for direct state mutations and refactor them to use public APIs (e.g., `addUser`) to maintain state synchronization and prevent test failures.
