@@ -1,0 +1,3 @@
+## 2024-05-14 - Test Suite State Mutation Anti-Pattern
+**Learning:** In the `node-chat-app` project, the `Users` test suite (`users.test.js`) initialized state by directly mutating the internal `users.users` array in the `beforeEach` hook. When introducing secondary internal data structures for performance (like `this._usersMap` for O(1) lookups), this direct mutation causes the secondary structures to remain unpopulated, failing tests that rely on them.
+**Action:** When modifying internal state structures for performance, always check existing tests for direct property mutation. Refactor tests to use public APIs (e.g., `addUser`) for initialization to ensure all internal state stays correctly synchronized.
