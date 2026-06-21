@@ -1,0 +1,3 @@
+## 2024-03-24 - Tests Directly Mutating Internal State When Introducing Maps
+**Learning:** Introducing an internal `Map` to optimize O(n) lookups into O(1) lookups creates derived state. If existing tests bypass class APIs (e.g. `users.addUser()`) and directly mutate internal arrays (`users.users = [...]`), the new derived map will be left unsynchronized and tests will fail on methods relying on the map.
+**Action:** When introducing a new derived internal state structure like a `Map`, always audit the test suite for direct mutations of existing structures. Refactor tests to construct state using the public API (which handles synchronization across internal structures) before applying the optimization.
