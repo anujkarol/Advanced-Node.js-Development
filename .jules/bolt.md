@@ -1,0 +1,3 @@
+## 2024-05-18 - Optimized Array Lookup with Map
+**Learning:** Using an array to perform O(n) lookups by ID in the `Users` class can be a performance bottleneck when there are many concurrent users. Replacing this with an O(1) `Map` lookup significantly improves performance.
+**Action:** When modifying internal state structures (like adding a `Map` for fast lookups alongside an array), always check existing tests. Tests that directly mutate internal state (e.g., `users.users = [...]`) will break synchronization between the array and the Map. Refactor tests to use public API methods (e.g., `users.addUser()`) to keep the internal state in sync.
