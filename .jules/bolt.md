@@ -1,0 +1,3 @@
+## 2026-06-24 - [O(1) Map Caching and Internal State Tests]
+**Learning:** When adding internal caching structures (like a `Map` for fast O(1) lookups) alongside legacy arrays to maintain backward compatibility, tests that directly mutate the legacy array (e.g., `this.users = [...]`) will break because the internal cache is bypassed and becomes out of sync.
+**Action:** Always refactor tests to use public APIs (e.g., `addUser()`) rather than directly modifying internal state properties. This ensures any derived/secondary internal state structures remain properly synchronized during tests and future modifications.
