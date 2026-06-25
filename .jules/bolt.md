@@ -1,0 +1,3 @@
+## 2025-02-23 - O(1) Data Structure Lookup Refactoring
+**Learning:** When modifying class internal state structures (like adding derived state such as a Map for fast lookups alongside an array), existing tests that perform direct state mutations on the old structures (e.g. `this.users = []`) will cause the parallel state representations to fall out of sync.
+**Action:** When adding parallel data structures for optimization, always review tests for direct state mutations and refactor them to use public APIs (e.g., `addUser()`) to maintain state synchronization.
