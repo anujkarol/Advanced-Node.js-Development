@@ -1,0 +1,3 @@
+## 2024-05-18 - Internal State Map for O(1) Lookups in Users Class
+**Learning:** The `Users` class in `node-chat-app` was using O(n) array filtering for `getUser` operations, which can become a bottleneck as the number of connected users grows. Tests were also mutating internal state directly, which breaks when introducing derived state like Maps.
+**Action:** Always maintain an internal `Map` for ID-based lookups when building user/connection managers, keeping a secondary array only if backward compatibility is required. Update tests to populate state via API methods (e.g. `addUser`) instead of mutating internal arrays directly to ensure state synchronization.
