@@ -1,0 +1,3 @@
+## 2024-05-24 - Modifying internal state structures requires updating tests
+**Learning:** When modifying class internal state structures (like adding a Map for O(1) lookups alongside an array), existing tests that directly mutate the state (e.g. `users.users = [...]`) will break because the new state structures won't be kept in sync. Tests should interact with the class via its public APIs to maintain state synchronization.
+**Action:** Always check existing tests for direct state mutations and refactor them to use public APIs (like `addUser`) when adding derived state or auxiliary structures to a class.
