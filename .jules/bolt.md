@@ -1,0 +1,3 @@
+## 2025-06-29 - [Optimization of Class Internal State Synchronization]
+**Learning:** When modifying class internal state structures (like adding a `Map` for O(1) fast lookups alongside an array), direct state mutations in existing tests (like modifying `users.users` array) can bypass the class API and lead to desynchronized states. Tests should always interact with public APIs (like `addUser`) rather than mutating internals directly to ensure side-effects like Map updates occur correctly.
+**Action:** When adding derived states or optimizing internal structures, refactor tests to use public APIs instead of direct array/object assignments to maintain state synchronization and prevent test failures.
