@@ -1,0 +1,3 @@
+## 2024-05-24 - [Class Internal State Optimization & Test Synchronization]
+**Learning:** When modifying class internal state structures (like adding derived state such as a Map for O(1) lookups in O(n) methods), directly mutating internal state (like arrays) in tests will cause state desynchronization and lead to test failures.
+**Action:** Always verify if existing tests manipulate internal state directly before applying state structure optimization. If they do, refactor the tests to use public APIs to maintain state synchronization and prevent failures.
