@@ -1,0 +1,3 @@
+## 2025-02-25 - Synchronizing Tests with Optimized Data Structures
+**Learning:** When optimizing class internal state structures (like adding an O(1) Map `_usersMap` to replace O(N) array lookups), tests that directly mutate internal state arrays (like `users.users = [...]`) will fail or exhibit incorrect behavior because the new derived state (`_usersMap`) won't be populated.
+**Action:** Always verify test setup blocks (like `beforeEach`) and refactor them to use public APIs (`addUser()`) instead of directly modifying internal arrays, ensuring all internal structures remain properly synchronized during tests.
