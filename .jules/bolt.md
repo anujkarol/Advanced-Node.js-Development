@@ -1,0 +1,3 @@
+## 2024-05-20 - [Map for O(1) Lookups in Users Utility]
+**Learning:** The `Users` utility class used O(N) array filtering for `getUser` operations, which can become a bottleneck when the number of connected users grows. Tests were also directly mutating the internal `this.users` array, making it difficult to refactor internal state structures safely.
+**Action:** When adding derived state (like a Map for fast lookups) alongside backward-compatible arrays, always refactor existing tests to use public APIs (e.g., `addUser`) instead of direct state mutations. This maintains state synchronization and prevents test failures while allowing O(1) performance optimizations.
