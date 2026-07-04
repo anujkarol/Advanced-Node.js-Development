@@ -1,0 +1,3 @@
+## 2025-01-20 - [Performance Optimization] Keep Class Tests Using Public APIs
+**Learning:** When refactoring a class's internal state structures to improve performance (such as adding an internal Map to provide O(1) lookups instead of O(N) array filtering), directly mutating private or internal array structures in tests can cause tests to fail or return unexpected undefined values. The newly added structure isn't updated if the internal array is bypassed.
+**Action:** Always check test files for direct class structure mutations (like assigning arrays directly) and refactor them to use the class's public methods (e.g., `addUser()`). This ensures internal states are kept in synchronization during setups.
