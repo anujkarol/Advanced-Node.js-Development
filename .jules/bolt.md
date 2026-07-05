@@ -1,0 +1,3 @@
+## 2024-05-24 - [O(1) Map Lookup & Synchronized State]
+**Learning:** When modifying class internal state structures (like adding derived state such as a Map for fast lookups in `Users` class in `server/utils/users.js`), tests must interact via API methods (e.g., `addUser`) rather than mutating the array directly to keep the Map and array synchronized. Otherwise, `this.users` and `this._usersMap` get out of sync, causing tests that fetch by ID using the Map to fail.
+**Action:** Always check existing tests for direct state mutations and refactor them to use public APIs to maintain state synchronization and prevent test failures.
