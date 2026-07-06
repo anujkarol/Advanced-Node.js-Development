@@ -1,0 +1,3 @@
+## 2024-05-18 - Refactoring tests for internal state structures
+**Learning:** When modifying class internal state structures (like adding derived state such as a Map for fast lookups), existing tests that directly mutate internal state will fail to keep derived state synchronized.
+**Action:** Always check existing tests for direct state mutations and refactor them to use public APIs to maintain state synchronization and prevent test failures.
