@@ -1,0 +1,3 @@
+## 2024-07-07 - Refactoring tests when adding derived internal state
+**Learning:** When modifying class internal state structures (like adding a Map for O(1) lookups to supplement an existing array), existing tests that directly mutate internal state (e.g., `users.users = [...]`) will break the derived state representation.
+**Action:** Always check existing tests for direct state mutations and refactor them to use public APIs (like `addUser`) to maintain state synchronization across all derived data structures and prevent test failures.
